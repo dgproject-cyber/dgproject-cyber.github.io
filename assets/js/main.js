@@ -5,7 +5,7 @@
 
 const CONFIG = {
   // MODIFICA: numero WhatsApp con prefisso, solo cifre (es. "393331234567"). Vuoto = non ancora disponibile.
-  whatsapp: "",
+  whatsapp: "393505958553",
   // MODIFICA: nome utente Instagram senza @ (es. "francescocavaliere.pt").
   instagram: "fran_cavs_elitept",
   // MODIFICA: messaggio già scritto quando si apre WhatsApp.
@@ -336,7 +336,7 @@ if (contatori.length) {
     a.target = "_blank"; a.rel = "noopener";
   });
   const tWa = $('[data-testo="whatsapp"]'), tIg = $('[data-testo="instagram"]');
-  if (wa && tWa) tWa.textContent = "+" + wa.replace(/^(\d{2})(\d{3})(\d+)/, "$1 $2 $3");
+  if (wa && tWa) tWa.textContent = "+" + wa.replace(/^(\d{2})(\d{3})(\d{3})(\d+)/, "$1 $2 $3 $4");
   if (ig && tIg) tIg.textContent = "@" + ig;
 })();
 
