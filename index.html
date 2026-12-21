@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261221-6">
+<link rel="stylesheet" href="assets/css/style.css?v=20261221-19">
 <!-- Dati strutturati per Google e per i motori di ricerca con intelligenza artificiale.
      MODIFICA quando li hai: indirizzo completo (streetAddress, postalCode), telefono, link "sameAs" (Instagram, scheda Google). -->
 <script type="application/ld+json">
@@ -157,17 +157,20 @@
         <h2 class="titolo-sezione rivela" id="about-titolo">Chi <em>sono.</em></h2>
 
         <!-- MODIFICA: presentazione personale, 2-3 frasi in prima persona -->
-        <p class="about__intro slot rivela" data-slot="Presentazione personale">Qui mettiamo la tua presentazione, scritta con parole tue: chi sei, da dove parti, perché alleni.</p>
+        <p class="about__intro rivela">Sono Francesco Cavaliere, personal trainer da oltre <em>10 anni</em>. All'Elite Fitness ho costruito la mia identità professionale e ho seguito più di <em>5.000 persone</em>.</p>
+        <p class="about__intro about__intro--segue rivela">Mi piace aiutare le persone a migliorare la propria vita, prendendomi cura del loro benessere psicofisico: dall'estetica alla riabilitazione, fino al ricondizionamento atletico e posturale.</p>
 
         <div class="about__blocchi">
           <article class="blocco rivela">
             <h3>Esperienza e qualifiche</h3>
             <!-- MODIFICA: una riga per ogni qualifica -->
             <ul class="qualifiche">
-              <li class="slot" data-slot="Qualifica">Qui mettiamo una tua certificazione: nome, ente e anno.</li>
-              <li class="slot" data-slot="Qualifica">Qui mettiamo una tua certificazione: nome, ente e anno.</li>
-              <li class="slot" data-slot="Esperienza">Qui mettiamo da quanti anni alleni e in quali ambiti.</li>
+              <li class="qualifica"><span class="qualifica__anno">2015</span><span class="qualifica__titolo">Istruttore fitness e personal trainer</span><span class="qualifica__ente">ASI</span></li>
+              <li class="qualifica qualifica--tappa"><span class="qualifica__anno">2016</span><span class="qualifica__titolo">Inizio della carriera da personal trainer</span></li>
+              <li class="qualifica"><span class="qualifica__anno">2018</span><span class="qualifica__titolo">Istruttore fitness e personal trainer</span><span class="qualifica__ente">CSEN</span></li>
+              <li class="qualifica qualifica--ultima"><span class="qualifica__anno">2024</span><span class="qualifica__titolo">Istruttore fitness e personal trainer</span><span class="qualifica__ente">ACSI</span></li>
             </ul>
+            <p class="qualifiche__esperienza">Alleno <em>dal 2016</em>: in palestra, nella preparazione atletica, nel coaching online, nella riabilitazione e nella riatletizzazione.</p>
           </article>
           <article class="blocco rivela">
             <h3>Filosofia di allenamento</h3>
@@ -175,11 +178,12 @@
           </article>
           <article class="blocco rivela">
             <h3>Rapporto con i clienti</h3>
-            <p class="slot" data-slot="Approccio">Qui mettiamo come segui i tuoi clienti: quanto vi sentite, come controlli i progressi, che rapporto crei.</p>
+            <p>Controllo i progressi con test come la bioimpedenziometria (BIA), foto, misure in centimetri, l'andamento dei parametri di allenamento e il miglioramento degli schemi motori.</p>
+            <p>Il rapporto è professionale ma anche confidenziale: empatia e fiducia sono le parole chiave.</p>
           </article>
           <article class="blocco rivela">
             <h3>Valori e obiettivi</h3>
-            <p class="slot" data-slot="Valori">Qui mettiamo cosa vuoi costruire con il tuo lavoro, oggi e nei prossimi anni.</p>
+            <p>È fondamentale che le persone vengano formate e capiscano il valore del prendersi cura del proprio corpo, ma soprattutto i meccanismi che governano l'allenamento: tutti i principi, le leggi e le dinamiche che si incontrano, obbligatoriamente, lungo il percorso che porta al raggiungimento di un obiettivo.</p>
           </article>
         </div>
       </div>
@@ -206,50 +210,34 @@
     <div class="contenitore">
       <div class="testata">
         <p class="occhiello rivela"><span class="indice">02</span>Il metodo</p>
-        <h2 class="titolo-sezione rivela" id="metodo-titolo">Cinque modi per<br><em>superare i tuoi limiti.</em></h2>
-        <p class="testata__nota rivela">Ogni percorso parte da una valutazione e si adatta a te ogni settimana. <span class="nota-da-confermare">Confermami tu se questi servizi vanno bene.</span></p>
+        <h2 class="titolo-sezione rivela" id="metodo-titolo">Tre modi per<br><em>superare i tuoi limiti.</em></h2>
+        <p class="testata__nota rivela">Si parte con una consulenza e un'anamnesi iniziale: una serie di domande per capire il tuo punto di partenza, analizzare il tuo storico di allenamento e valutare la tua forma iniziale in termini di capacità motorie, composizione e morfologia corporea. Seguono la periodizzazione e la programmazione del percorso, con disponibilità h24 e feedback costanti a ogni fine settimana.</p>
       </div>
 
-      <!-- MODIFICA: foto in assets/img/metodo-*.jpg. Per togliere un servizio cancella il suo <article>. -->
-      <div class="bento">
-        <article class="carta carta--grande rivela" tabindex="0">
-          <div class="media" data-foto="assets/img/metodo-forza.jpg" data-etichetta="Strength training"></div>
+      <!-- MODIFICA: foto in assets/img/metodo-target.jpg, metodo-precision.jpg, metodo-personal.jpg -->
+      <div class="bento bento--tre">
+        <article class="carta rivela" tabindex="0">
+          <div class="media" data-foto="assets/img/metodo-target.jpg" data-etichetta="Target Training"></div>
           <div class="carta__corpo">
-            <span class="carta__num">01</span>
-            <h3>Strength training</h3>
-            <p>Squat, panca, stacco e i loro derivati. Programmazione a cicli, carichi misurati, tecnica pulita prima di tutto.</p>
-          </div>
-        </article>
-        <article class="carta carta--alta rivela" tabindex="0">
-          <div class="media" data-foto="assets/img/metodo-ipertrofia.jpg" data-etichetta="Bodybuilding e ipertrofia"></div>
-          <div class="carta__corpo">
-            <span class="carta__num">02</span>
-            <h3>Bodybuilding e ipertrofia</h3>
-            <p>Volume, intensità e recupero dosati per costruire massa muscolare dove serve.</p>
+            <span class="carta__num">01 · Consulenza base</span>
+            <h3>Target Training</h3>
+            <p>Programmazione dell'allenamento fase per fase, reperibilità h24.</p>
           </div>
         </article>
         <article class="carta rivela" tabindex="0">
-          <div class="media" data-foto="assets/img/metodo-personal.jpg" data-etichetta="Personal training"></div>
+          <div class="media" data-foto="assets/img/metodo-precision.jpg" data-etichetta="Precision Training"></div>
           <div class="carta__corpo">
-            <span class="carta__num">03</span>
-            <h3>Personal training</h3>
-            <p>Uno a uno, ogni serie seguita e corretta in tempo reale.</p>
+            <span class="carta__num">02 · Consulenza avanzata</span>
+            <h3>Precision Training</h3>
+            <p>Misurazioni antropometriche, test motori, periodizzazione, programmazione avanzata, reperibilità h24 con video e spiegazioni dettagliate.</p>
           </div>
         </article>
         <article class="carta rivela" tabindex="0">
-          <div class="media" data-foto="assets/img/metodo-ricomposizione.jpg" data-etichetta="Ricomposizione corporea"></div>
+          <div class="media" data-foto="assets/img/metodo-personal.jpg" data-etichetta="Personal Training"></div>
           <div class="carta__corpo">
-            <span class="carta__num">04</span>
-            <h3>Ricomposizione corporea</h3>
-            <p>Meno grasso, più muscolo: allenamento e abitudini lavorano insieme.</p>
-          </div>
-        </article>
-        <article class="carta carta--intera rivela" tabindex="0">
-          <div class="media" data-foto="assets/img/metodo-atletica.jpg" data-etichetta="Preparazione atletica"></div>
-          <div class="carta__corpo">
-            <span class="carta__num">05</span>
-            <h3>Preparazione atletica</h3>
-            <p>Forza, velocità e resistenza costruite sulle richieste del tuo sport e del tuo calendario.</p>
+            <span class="carta__num">03 · Consulenza avanzata</span>
+            <h3>Personal Training</h3>
+            <p>Misurazioni antropometriche, test motori, periodizzazione, programmazione avanzata, allenamenti one-to-one, reperibilità h24.</p>
           </div>
         </article>
       </div>
@@ -261,7 +249,7 @@
     <div class="contenitore">
       <div class="testata">
         <p class="occhiello rivela"><span class="indice">03</span>Risultati</p>
-        <h2 class="titolo-sezione rivela" id="risultati-titolo">Le prove<br><em>parlano da sole.</em></h2>
+        <h2 class="titolo-sezione rivela" id="risultati-titolo">Fidati<br><em>del percorso.</em></h2>
         <p class="testata__nota rivela">Solo trasformazioni, recensioni e numeri reali, con il consenso dei clienti.</p>
       </div>
 
@@ -386,29 +374,26 @@
       <form class="modulo rivela" id="modulo" novalidate>
         <fieldset class="modulo__tipo">
           <legend>Cosa ti serve?</legend>
-          <label><input type="radio" name="tipo" id="tipo-consulenza" value="Prima consulenza" checked><span>Prima consulenza</span></label>
-          <label><input type="radio" name="tipo" id="tipo-info" value="Informazioni"><span>Informazioni</span></label>
+          <label><input type="radio" name="tipo" id="tipo-consulenza" value="Prima consulenza" checked><span><strong>Prima consulenza</strong><small>Voglio iniziare un percorso</small></span></label>
+          <label><input type="radio" name="tipo" id="tipo-info" value="Informazioni"><span><strong>Informazioni</strong><small>Ho una domanda</small></span></label>
         </fieldset>
         <div class="modulo__riga">
           <div class="campo"><input id="f-nome" name="nome" autocomplete="name" placeholder=" " required><label for="f-nome">Nome e cognome</label></div>
-          <div class="campo"><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="f-email">Email</label></div>
-        </div>
-        <div class="modulo__riga">
           <div class="campo"><input id="f-tel" name="telefono" type="tel" autocomplete="tel" placeholder=" "><label for="f-tel">Telefono (facoltativo)</label></div>
-          <div class="campo campo--select">
-            <select id="f-obiettivo" name="obiettivo">
-              <option>Diventare più forte</option>
-              <option>Aumentare la massa muscolare</option>
-              <option>Perdere grasso</option>
-              <option>Preparazione per uno sport</option>
-              <option>Altro</option>
-            </select>
-            <label for="f-obiettivo">Obiettivo</label>
-          </div>
         </div>
-        <div class="campo"><textarea id="f-messaggio" name="messaggio" rows="4" placeholder=" "></textarea><label for="f-messaggio">Raccontami da dove parti</label></div>
+        <fieldset class="modulo__obiettivi">
+          <legend>Obiettivo · puoi sceglierne più di uno</legend>
+          <label><input type="checkbox" name="obiettivo" value="Forza muscolare"><span>Forza muscolare</span></label>
+          <label><input type="checkbox" name="obiettivo" value="Ipertrofia muscolare"><span>Ipertrofia muscolare</span></label>
+          <label><input type="checkbox" name="obiettivo" value="Dimagrimento"><span>Dimagrimento</span></label>
+          <label><input type="checkbox" name="obiettivo" value="Ricomposizione corporea"><span>Ricomposizione corporea</span></label>
+          <label><input type="checkbox" name="obiettivo" value="Preparazione atletica"><span>Preparazione atletica</span></label>
+          <label><input type="checkbox" name="obiettivo" value="Altro" id="f-obiettivo-altro"><span>Altro</span></label>
+        </fieldset>
+        <div class="campo campo--altro" id="campo-altro" hidden><input id="f-altro" name="obiettivo_altro" placeholder=" " maxlength="120"><label for="f-altro">Scrivi il tuo obiettivo</label></div>
+        <div class="campo"><textarea id="f-messaggio" name="messaggio" rows="4" placeholder=" "></textarea><label for="f-messaggio">Descrivi la tua situazione e le tue esigenze</label></div>
         <label class="consenso"><input type="checkbox" id="f-privacy" required><span>Acconsento al trattamento dei dati per essere ricontattato.</span></label>
-        <button class="bottone bottone--pieno modulo__invia" type="submit">Invia la richiesta<span class="freccia" aria-hidden="true"></span></button>
+        <button class="bottone bottone--pieno modulo__invia" type="submit">Invia su WhatsApp<span class="freccia" aria-hidden="true"></span></button>
         <p class="modulo__esito" id="modulo-esito" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -433,6 +418,6 @@
   <a class="bottone bottone--pieno" href="#contatti">Inizia il tuo percorso</a>
 </div>
 
-<script src="assets/js/main.js?v=20261221-6" defer></script>
+<script src="assets/js/main.js?v=20261221-19" defer></script>
 </body>
 </html>

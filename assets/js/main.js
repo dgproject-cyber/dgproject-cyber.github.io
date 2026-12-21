@@ -10,7 +10,7 @@ const CONFIG = {
   instagram: "fran_cavs_elitept",
   // MODIFICA: messaggio già scritto quando si apre WhatsApp.
   messaggioWhatsapp: "Ciao Francesco, vorrei informazioni per iniziare un percorso.",
-  // MODIFICA: indirizzo del servizio che riceve il modulo (es. Formspree). Vuoto = modulo in anteprima.
+  // MODIFICA: indirizzo del servizio che riceve il modulo per email (es. Formspree). Vuoto = il modulo invia la richiesta su WhatsApp.
   moduloEndpoint: "",
   // MODIFICA: scheda Google di Francesco (Google Business Profile), quando è verificata.
   google: {
@@ -397,22 +397,59 @@ if (contatori.length) {
 (function modulo() {
   const form = $("#modulo");
   const esito = $("#modulo-esito");
+  const altro = $("#f-obiettivo-altro"), campoAltro = $("#campo-altro"), testoAltro = $("#f-altro");
+  const aggiornaAltro = () => {
+    campoAltro.hidden = !altro.checked;
+    if (altro.checked) testoAltro.focus(); else testoAltro.value = "";
+  };
+  altro.addEventListener("change", aggiornaAltro);
+  const privacy = $("#f-privacy"), consenso = privacy.closest(".consenso");
+  privacy.addEventListener("change", () => {
+    if (privacy.checked) { consenso.classList.remove("consenso--manca"); if (esito.textContent.startsWith("Serve il consenso")) esito.textContent = ""; }
+  });
+  form.addEventListener("reset", () => setTimeout(aggiornaAltro));
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    const nome = $("#f-nome").value.trim(), email = $("#f-email").value.trim();
+    const nome = $("#f-nome").value.trim();
     if (!nome) { esito.textContent = "Scrivi il tuo nome."; $("#f-nome").focus(); return; }
-    if (!/^\S+@\S+\.\S+$/.test(email)) { esito.textContent = "Controlla l'indirizzo email."; $("#f-email").focus(); return; }
-    if (!$("#f-privacy").checked) { esito.textContent = "Serve il consenso per poterti ricontattare."; return; }
-
-    if (!CONFIG.moduloEndpoint) {
-      esito.textContent = "Anteprima: il modulo funziona ma non è ancora collegato, quindi la richiesta non è partita.";
+    if (!privacy.checked) {
+      esito.textContent = "Serve il consenso per poterti ricontattare.";
+      consenso.classList.add("consenso--manca");
+      privacy.focus();
       return;
     }
+
+    const dati = new FormData(form);
+    const obiettivi = dati.getAll("obiettivo");
+    const altroScritto = (dati.get("obiettivo_altro") || "").trim();
+    if (altroScritto) obiettivi[obiettivi.indexOf("Altro")] = "Altro: " + altroScritto;
+    const obiettivo = obiettivi.length ? obiettivi.join(", ") : "Non indicato";
+
+    // Senza servizio email: la richiesta parte su WhatsApp, con il messaggio già scritto.
+    if (!CONFIG.moduloEndpoint) {
+      const wa = CONFIG.whatsapp.replace(/\D/g, "");
+      if (!wa) { esito.textContent = "Il modulo non è ancora collegato."; return; }
+      const righe = [
+        `Ciao Francesco, sono ${nome}.`,
+        `Richiesta: *${(dati.get("tipo") || "Prima consulenza").toUpperCase()}*`,
+        `Obiettivo: ${obiettivo}`,
+      ];
+      const tel = (dati.get("telefono") || "").trim();
+      if (tel) righe.push(`Telefono: ${tel}`);
+      const msg = (dati.get("messaggio") || "").trim();
+      if (msg) righe.push("", msg);
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(righe.join("\n"))}`, "_blank", "noopener");
+      esito.textContent = "Si è aperto WhatsApp con il messaggio pronto: premi invio per mandarlo.";
+      return;
+    }
+
     const bottone = $(".modulo__invia", form);
     bottone.disabled = true;
     esito.textContent = "Invio in corso…";
     try {
-      const r = await fetch(CONFIG.moduloEndpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      dati.delete("obiettivo"); dati.delete("obiettivo_altro");
+      dati.append("obiettivo", obiettivo);
+      const r = await fetch(CONFIG.moduloEndpoint, { method: "POST", body: dati, headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error();
       form.reset();
       esito.textContent = "Richiesta inviata. Ti ricontatto al più presto.";
