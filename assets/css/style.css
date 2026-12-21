@@ -550,3 +550,6 @@ p{margin:0}
 .citazione blockquote em{font-style:normal;color:var(--arancio)}
 .citazione figcaption{display:flex;align-items:center;gap:14px;margin-top:36px;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--grigio)}
 .citazione figcaption::before{content:"";width:36px;height:1px;background:var(--arancio)}
+/* seconda frase: più grande, bianca, con barra arancione */
+.citazione blockquote .citazione__centro{font-family:var(--f-titolo);font-weight:800;font-stretch:105%;color:var(--bianco);font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.25;border-left:3px solid var(--arancio);padding-left:18px}
+.citazione blockquote .citazione__centro em{color:var(--bianco)}
