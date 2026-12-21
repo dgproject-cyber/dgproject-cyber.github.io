@@ -26,7 +26,11 @@ const CONFIG = {
   // MODIFICA: link esatto della palestra su Google Maps ("Condividi" → "Incorpora una mappa" per embed).
   mappa: {
     link: "https://www.google.com/maps/search/?api=1&query=39.355816%2C16.239244",
-    embed: "https://www.google.com/maps?q=39.355816,16.239244&z=16&output=embed"
+    embed: "https://www.google.com/maps?q=39.355816,16.239244&z=16&output=embed",
+    // Posizione della palestra sulla mappa scura (OpenStreetMap).
+    lat: 39.355816,
+    lng: 16.239244,
+    etichetta: "Elite Fitness"
   },
   // MODIFICA: una voce per ogni trasformazione reale. Le foto vanno in assets/img.
   trasformazioni: [
@@ -378,18 +382,57 @@ if (contatori.length) {
   collega("#google-scrivi", g.scriviRecensione);
 })();
 
-/* ---------- mappa: si carica solo al clic (più veloce e rispettosa della privacy) ---------- */
+/* ---------- mappa: si carica solo al clic (più veloce e rispettosa della privacy) ----------
+   Mappa OpenStreetMap (Leaflet) scurita con un filtro, con segnaposto arancione.
+   Se Leaflet non si carica, ripiega sulla mappa di Google. */
 (function mappa() {
   const area = $("#mappa-area"), btn = $("#mappa-carica");
   if (!area) return;
   $("#mappa-link").href = CONFIG.mappa.link;
-  btn.addEventListener("click", () => {
+
+  const carica = (tag, attr) => new Promise((ok, ko) => {
+    const el = document.createElement(tag);
+    Object.assign(el, attr);
+    el.crossOrigin = "";
+    el.onload = ok; el.onerror = ko;
+    document.head.appendChild(el);
+  });
+
+  const googleIframe = () => {
     const f = document.createElement("iframe");
     f.src = CONFIG.mappa.embed;
     f.title = "Mappa della palestra Elite Fitness a Rende";
     f.loading = "lazy";
     f.referrerPolicy = "no-referrer-when-downgrade";
     area.appendChild(f);
+  };
+
+  btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    btn.textContent = "Carico la mappa…";
+    try {
+      await Promise.all([
+        carica("link", { rel: "stylesheet", href: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", integrity: "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" }),
+        carica("script", { src: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", integrity: "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" }),
+      ]);
+      const { lat, lng, etichetta } = CONFIG.mappa;
+      const box = document.createElement("div");
+      box.className = "mappa__leaflet";
+      box.setAttribute("aria-label", "Mappa della palestra Elite Fitness a Rende");
+      area.appendChild(box);
+      const m = L.map(box, { scrollWheelZoom: false, attributionControl: true }).setView([lat, lng], 16);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+      }).addTo(m);
+      const icona = L.divIcon({ className: "mappa__marker", html: '<span class="mappa__pin"></span>', iconSize: [22, 22], iconAnchor: [11, 27] });
+      L.marker([lat, lng], { icon: icona, title: etichetta, keyboard: false })
+        .addTo(m)
+        .bindTooltip(etichetta, { permanent: true, direction: "top", offset: [0, -30], className: "mappa__etichetta" });
+    } catch {
+      googleIframe();
+    }
+    $(".mappa__disegno", area)?.remove();
     btn.remove();
   });
 })();

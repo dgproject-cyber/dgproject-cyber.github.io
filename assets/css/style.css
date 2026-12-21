@@ -626,3 +626,15 @@ p{margin:0}
 @media (max-width:520px){.passi__lista{grid-template-columns:1fr}.passi__sanitari{align-items:flex-start}}
 .passi__sanitari{background:rgba(255,140,0,.06);border-color:rgba(255,140,0,.35);font-size:1.05rem;padding:22px 26px}
 .passi__sanitari svg{width:32px;height:32px}
+
+/* mappa scura OpenStreetMap con segnaposto arancione */
+.mappa__leaflet{position:absolute;inset:0;background:#111215;font-family:var(--f-testo)}
+.mappa__marker{background:none;border:0}
+.mappa__marker .mappa__pin{left:0;top:0;margin:0}
+.leaflet-tooltip.mappa__etichetta{background:var(--nero);color:var(--bianco);border:1px solid var(--arancio);border-radius:0;box-shadow:none;font-family:var(--f-titolo);font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px}
+.leaflet-tooltip-top.mappa__etichetta::before{border-top-color:var(--arancio)!important}
+.mappa__leaflet .leaflet-bar a{background:var(--antracite);color:var(--bianco);border-color:var(--linea)}
+.mappa__leaflet .leaflet-bar a:hover{background:var(--antracite-2);color:var(--arancio)}
+.mappa__leaflet .leaflet-control-attribution{background:rgba(10,10,11,.7);color:var(--grigio-scuro);font-size:10px}
+.mappa__leaflet .leaflet-control-attribution a{color:var(--grigio)}
+.mappa__leaflet .leaflet-tile-pane{filter:grayscale(1) invert(.92) contrast(.9) brightness(.9)}
