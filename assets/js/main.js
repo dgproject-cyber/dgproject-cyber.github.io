@@ -247,13 +247,14 @@ if (!calma && parallax.length) {
 /* ---------- contatori: partono solo con numeri reali ---------- */
 const contatori = $$("[data-count]").filter(el => el.dataset.count.trim() !== "");
 if (contatori.length) {
+  const migliaia = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   const anima = el => {
     const fine = parseFloat(el.dataset.count), suff = el.dataset.suffisso || "";
-    if (calma) { el.textContent = fine + suff; return; }
+    if (calma) { el.textContent = migliaia(fine) + suff; return; }
     const t0 = performance.now(), durata = 1600;
     const passo = t => {
       const k = Math.min(1, (t - t0) / durata), e = 1 - Math.pow(1 - k, 4);
-      el.textContent = Math.round(fine * e) + suff;
+      el.textContent = migliaia(Math.round(fine * e)) + suff;
       if (k < 1) requestAnimationFrame(passo);
     };
     requestAnimationFrame(passo);
